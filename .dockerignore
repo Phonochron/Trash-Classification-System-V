@@ -1,0 +1,14 @@
+.git/
+.agents/
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+dataset/
+static/uploads/
+model/*.npz
+
+.DS_Store
+Thumbs.db
