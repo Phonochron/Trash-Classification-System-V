@@ -1,0 +1,54 @@
+{
+  "seed": 42,
+  "threshold_dhash": 3,
+  "raw_root": "dataset/garbage_classification",
+  "mapping": {
+    "cardboard": "cardboard",
+    "brown-glass": "glass",
+    "green-glass": "glass",
+    "white-glass": "glass",
+    "metal": "metal",
+    "paper": "paper",
+    "plastic": "plastic",
+    "trash": "trash"
+  },
+  "class_counts": {
+    "train": {
+      "glass": 1120,
+      "cardboard": 526,
+      "metal": 455,
+      "paper": 616,
+      "plastic": 507,
+      "trash": 367
+    },
+    "validation": {
+      "glass": 409,
+      "cardboard": 167,
+      "metal": 148,
+      "paper": 212,
+      "plastic": 154,
+      "trash": 116
+    },
+    "test": {
+      "glass": 358,
+      "cardboard": 183,
+      "metal": 157,
+      "paper": 194,
+      "plastic": 167,
+      "trash": 141
+    },
+    "excluded_conflict": {
+      "glass": 124,
+      "cardboard": 15,
+      "metal": 9,
+      "paper": 28,
+      "plastic": 37,
+      "trash": 73
+    }
+  },
+  "groups": 5939,
+  "conflict_groups": 27,
+  "candidate_pairs": 99562,
+  "near_duplicate_method": "64-bit difference hash; Hamming <= 3; connected components; exact hashes always joined",
+  "limits": "heuristic may miss duplicates or group dissimilar images; conflicting target labels excluded pending review"
+}

@@ -1,0 +1,114 @@
+{
+  "model": "MobileNetV3 Small",
+  "split": "internal test (some images inspected during dataset review)",
+  "selected_using": "validation macro F1",
+  "accuracy": 0.9148418491484185,
+  "macro_f1": 0.9106381198294179,
+  "classification_report": {
+    "cardboard": {
+      "precision": 0.898989898989899,
+      "recall": 0.9621621621621622,
+      "f1-score": 0.9295039164490861,
+      "support": 185.0
+    },
+    "glass": {
+      "precision": 0.9325842696629213,
+      "recall": 0.9325842696629213,
+      "f1-score": 0.9325842696629213,
+      "support": 356.0
+    },
+    "metal": {
+      "precision": 0.89171974522293,
+      "recall": 0.8974358974358975,
+      "f1-score": 0.8945686900958466,
+      "support": 156.0
+    },
+    "paper": {
+      "precision": 0.9464285714285714,
+      "recall": 0.9098712446351931,
+      "f1-score": 0.9277899343544858,
+      "support": 233.0
+    },
+    "plastic": {
+      "precision": 0.8902439024390244,
+      "recall": 0.8248587570621468,
+      "f1-score": 0.8563049853372434,
+      "support": 177.0
+    },
+    "trash": {
+      "precision": 0.8955223880597015,
+      "recall": 0.9523809523809523,
+      "f1-score": 0.9230769230769231,
+      "support": 126.0
+    },
+    "accuracy": 0.9148418491484185,
+    "macro avg": {
+      "precision": 0.9092481293005079,
+      "recall": 0.9132155472232123,
+      "f1-score": 0.9106381198294179,
+      "support": 1233.0
+    },
+    "weighted avg": {
+      "precision": 0.9151242987331671,
+      "recall": 0.9148418491484185,
+      "f1-score": 0.914484727992711,
+      "support": 1233.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      178,
+      0,
+      0,
+      6,
+      0,
+      1
+    ],
+    [
+      1,
+      332,
+      6,
+      1,
+      10,
+      6
+    ],
+    [
+      3,
+      7,
+      140,
+      0,
+      5,
+      1
+    ],
+    [
+      15,
+      2,
+      2,
+      212,
+      1,
+      1
+    ],
+    [
+      1,
+      14,
+      7,
+      4,
+      146,
+      5
+    ],
+    [
+      0,
+      1,
+      2,
+      1,
+      2,
+      120
+    ]
+  ],
+  "n_test": 1233,
+  "cpu_latency_ms_p50": 10.157449985854328,
+  "cpu_latency_ms_p95": 12.491189973661672,
+  "latency_protocol": "50 validation images, one at a time, PIL read and preprocess + inference on local CPU, warm model, 4 threads; not Vercel",
+  "manifest_sha256": "78c45c3b8ce4dbbe8a56df37d8947272040440782fd25ab740312d5b344e21aa",
+  "best_epoch": 6
+}

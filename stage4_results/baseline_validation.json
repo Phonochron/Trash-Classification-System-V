@@ -1,0 +1,115 @@
+{
+  "model": "HOG + color + LBP + shape / XGBoost",
+  "split": "validation",
+  "training": "unaugmented; class-balanced sample weights; 80 estimators, max_bin 128 (reduced from original 450 and 256)",
+  "samples": {
+    "train": 3700,
+    "validation": 1237
+  },
+  "accuracy": 0.7550525464834277,
+  "macro_f1": 0.7455882843932152,
+  "classification_report": {
+    "cardboard": {
+      "precision": 0.8491620111731844,
+      "recall": 0.8397790055248618,
+      "f1-score": 0.8444444444444444,
+      "support": 181.0
+    },
+    "glass": {
+      "precision": 0.8567251461988304,
+      "recall": 0.7234567901234568,
+      "f1-score": 0.784471218206158,
+      "support": 405.0
+    },
+    "metal": {
+      "precision": 0.6627218934911243,
+      "recall": 0.6871165644171779,
+      "f1-score": 0.6746987951807228,
+      "support": 163.0
+    },
+    "paper": {
+      "precision": 0.7316017316017316,
+      "recall": 0.8535353535353535,
+      "f1-score": 0.7878787878787878,
+      "support": 198.0
+    },
+    "plastic": {
+      "precision": 0.6514285714285715,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6589595375722543,
+      "support": 171.0
+    },
+    "trash": {
+      "precision": 0.6666666666666666,
+      "recall": 0.7899159663865546,
+      "f1-score": 0.7230769230769231,
+      "support": 119.0
+    },
+    "accuracy": 0.7550525464834277,
+    "macro avg": {
+      "precision": 0.7363843367600181,
+      "recall": 0.7600783911090119,
+      "f1-score": 0.7455882843932152,
+      "support": 1237.0
+    },
+    "weighted avg": {
+      "precision": 0.7633633296497073,
+      "recall": 0.7550525464834277,
+      "f1-score": 0.7560706759930522,
+      "support": 1237.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      152,
+      6,
+      6,
+      6,
+      10,
+      1
+    ],
+    [
+      14,
+      293,
+      24,
+      27,
+      31,
+      16
+    ],
+    [
+      2,
+      23,
+      112,
+      12,
+      6,
+      8
+    ],
+    [
+      3,
+      2,
+      16,
+      169,
+      7,
+      1
+    ],
+    [
+      6,
+      13,
+      7,
+      10,
+      114,
+      21
+    ],
+    [
+      2,
+      5,
+      4,
+      7,
+      7,
+      94
+    ]
+  ],
+  "train_seconds": 115.26,
+  "artifact_bytes": 1162908,
+  "manifest_sha256": "78c45c3b8ce4dbbe8a56df37d8947272040440782fd25ab740312d5b344e21aa"
+}

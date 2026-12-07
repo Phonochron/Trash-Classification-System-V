@@ -1,0 +1,154 @@
+{
+  "model": "MobileNetV3 Small ImageNet transfer learning",
+  "split": "validation",
+  "training": "features frozen; classifier trained 6 epochs; best validation macro F1; train horizontal flip and weighted loss",
+  "samples": {
+    "train": 3700,
+    "validation": 1237
+  },
+  "accuracy": 0.9280517380759903,
+  "macro_f1": 0.9262703065087986,
+  "classification_report": {
+    "cardboard": {
+      "precision": 0.9447513812154696,
+      "recall": 0.9447513812154696,
+      "f1-score": 0.9447513812154696,
+      "support": 181.0
+    },
+    "glass": {
+      "precision": 0.9587628865979382,
+      "recall": 0.9185185185185185,
+      "f1-score": 0.9382093316519546,
+      "support": 405.0
+    },
+    "metal": {
+      "precision": 0.8975903614457831,
+      "recall": 0.9141104294478528,
+      "f1-score": 0.9057750759878419,
+      "support": 163.0
+    },
+    "paper": {
+      "precision": 0.9494949494949495,
+      "recall": 0.9494949494949495,
+      "f1-score": 0.9494949494949495,
+      "support": 198.0
+    },
+    "plastic": {
+      "precision": 0.8491620111731844,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.8685714285714285,
+      "support": 171.0
+    },
+    "trash": {
+      "precision": 0.928,
+      "recall": 0.9747899159663865,
+      "f1-score": 0.9508196721311475,
+      "support": 119.0
+    },
+    "accuracy": 0.9280517380759903,
+    "macro avg": {
+      "precision": 0.9212935983212208,
+      "recall": 0.931759013922011,
+      "f1-score": 0.9262703065087986,
+      "support": 1237.0
+    },
+    "weighted avg": {
+      "precision": 0.92905812602946,
+      "recall": 0.9280517380759903,
+      "f1-score": 0.9282856685322398,
+      "support": 1237.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      171,
+      1,
+      3,
+      5,
+      1,
+      0
+    ],
+    [
+      3,
+      372,
+      7,
+      0,
+      17,
+      6
+    ],
+    [
+      1,
+      6,
+      149,
+      1,
+      6,
+      0
+    ],
+    [
+      3,
+      0,
+      3,
+      188,
+      3,
+      1
+    ],
+    [
+      1,
+      9,
+      4,
+      3,
+      152,
+      2
+    ],
+    [
+      2,
+      0,
+      0,
+      1,
+      0,
+      116
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5341364117893013,
+      "val_accuracy": 0.8852061438965239,
+      "val_macro_f1": 0.8819964581223628
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2383901373921214,
+      "val_accuracy": 0.883589329021827,
+      "val_macro_f1": 0.882932326938997
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.16152691982887887,
+      "val_accuracy": 0.9151172190784155,
+      "val_macro_f1": 0.9150667059484237
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.09846497067325824,
+      "val_accuracy": 0.9191592562651576,
+      "val_macro_f1": 0.9170311012804523
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.06174530375245455,
+      "val_accuracy": 0.9207760711398545,
+      "val_macro_f1": 0.9182026277284742
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.04526522016807182,
+      "val_accuracy": 0.9280517380759903,
+      "val_macro_f1": 0.9262703065087986
+    }
+  ],
+  "train_seconds": 199.9,
+  "artifact_bytes": 6232789,
+  "manifest_sha256": "78c45c3b8ce4dbbe8a56df37d8947272040440782fd25ab740312d5b344e21aa",
+  "device": "cuda"
+}

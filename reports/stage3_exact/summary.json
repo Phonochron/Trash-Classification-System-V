@@ -1,0 +1,37 @@
+{
+  "method": "SHA-256 exact duplicates only; no near-duplicate guarantee",
+  "seed": 42,
+  "input_sha256": "ba67e67bf77b3979b3855a1d0ca115e8ba11aa67e3a67764e4aec1a5c4f75e53",
+  "counts": {
+    "train": {
+      "glass": 1213,
+      "cardboard": 540,
+      "metal": 462,
+      "paper": 632,
+      "plastic": 494,
+      "trash": 425
+    },
+    "validation": {
+      "glass": 378,
+      "cardboard": 181,
+      "metal": 162,
+      "paper": 210,
+      "plastic": 188,
+      "trash": 134
+    },
+    "test": {
+      "glass": 417,
+      "cardboard": 170,
+      "metal": 144,
+      "paper": 208,
+      "plastic": 181,
+      "trash": 138
+    },
+    "excluded_conflict": {
+      "metal": 1,
+      "plastic": 2,
+      "glass": 3
+    }
+  },
+  "excluded_exact_conflict_groups": 3
+}

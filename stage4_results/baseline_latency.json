@@ -1,0 +1,6 @@
+{
+  "model": "XGBoost manual features",
+  "cpu_latency_ms_p50": 14.254699985031039,
+  "cpu_latency_ms_p95": 15.918090019840747,
+  "protocol": "50 validation images, single image file read + preprocessing/features + predict_proba; warm model; local CPU, not Vercel; no test-time augmentation"
+}

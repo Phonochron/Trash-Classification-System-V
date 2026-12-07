@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "source_sha256": "d2f81e327258b3cf1af7a3d53bd4ca28b9afa04707a3e9b25ad62e426b525921",
+  "review_sha256": "3eba42cef0ea2490ba4d01c108cbd53aca2e9c9b51294bb110b9dd07e28c238b",
+  "counts": {
+    "train": {
+      "glass": 1201,
+      "cardboard": 525,
+      "metal": 449,
+      "paper": 617,
+      "plastic": 512,
+      "trash": 396
+    },
+    "validation": {
+      "glass": 405,
+      "cardboard": 181,
+      "metal": 163,
+      "paper": 198,
+      "plastic": 171,
+      "trash": 119
+    },
+    "test": {
+      "glass": 356,
+      "cardboard": 185,
+      "metal": 156,
+      "paper": 233,
+      "plastic": 177,
+      "trash": 126
+    },
+    "excluded_uncertain": {
+      "glass": 46,
+      "paper": 2,
+      "plastic": 3,
+      "trash": 56
+    },
+    "excluded_conflict": {
+      "metal": 1,
+      "plastic": 2,
+      "glass": 3
+    }
+  },
+  "note": "Review limited to 34 cross-split candidate components; does not guarantee all related images were detected."
+}
