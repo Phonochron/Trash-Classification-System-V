@@ -15,7 +15,7 @@ body {
     color: var(--ink);
     background: radial-gradient(ellipse at 94% 0%, #d8e4ba 0%, transparent 48%),
         radial-gradient(ellipse at 0% 70%, #efdbbb 0%, transparent 45%),
-        radial-gradient(#69695122 .65px, transparent .85px) 0 0 / 7px 7px,
+        radial-gradient(#69695114 .65px, transparent .85px) 0 0 / 7px 7px,
         var(--paper);
     min-height: 100vh;
 }
@@ -27,7 +27,7 @@ h1 { font: 650 clamp(2.7rem, 7vw, 5rem)/1.04 "Segoe UI", sans-serif; letter-spac
 h1 em { color: #3e5d3f; }
 .hero > p:last-child, #formats, #status, .note, .score { color: var(--muted); line-height: 1.55; }
 .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.panel { min-width: 0; padding: clamp(16px, 3vw, 30px); border-radius: 24px; border: 1px solid var(--line); background: #fffcf2; box-shadow: 0 12px 32px #263e3110; }
+.panel { min-width: 0; padding: clamp(16px, 3vw, 30px); border-radius: 24px; border: 1px solid var(--line); background: #fffcf5; box-shadow: 0 12px 32px #263e3110; }
 h2 { margin: 0 0 16px; font-size: 1.24rem; }
 .drop-area {
     position: relative; display: grid; place-items: center; min-height: 218px; cursor: pointer;
@@ -82,9 +82,10 @@ footer li { border: 1px solid var(--line); background: #fffcf2; border-radius: 3
     position: fixed; inset: 0; overflow: hidden; pointer-events: none;
 }
 .material {
-    position: absolute; display: block; opacity: .32;
-    transform: translate(var(--shift-x, 0px), var(--shift-y, 0px)) rotate(var(--angle));
-    transition: transform 520ms var(--ease);
+    position: absolute; display: block; opacity: .53;
+    transform: translate(var(--shift-x, 0px), var(--shift-y, 0px)) rotate(calc(var(--angle) + var(--tilt, 0deg)));
+    transition: transform 150ms cubic-bezier(.19,.78,.29,1);
+    animation: material-drift var(--drift-duration, 4400ms) ease-in-out infinite;
 }
 .material.paper {
     top: 12%; right: 7%; width: clamp(110px, 20vw, 245px); aspect-ratio: 1.25; --angle: -22deg;
@@ -107,3 +108,74 @@ footer li { border: 1px solid var(--line); background: #fffcf2; border-radius: 3
 
 @media (max-width: 680px) { .material { opacity: .19; } }
 @media (prefers-reduced-motion: reduce) { .material { transform: rotate(var(--angle)); } }
+
+@keyframes material-drift {
+    0%, 100% { translate: 0 0; }
+    38% { translate: var(--drift-x, 11px) -13px; }
+    72% { translate: -5px 5px; }
+}
+
+/* Printed sorting marks behind the opaque work surface. */
+.material-field::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .28;
+    background: repeating-linear-gradient(90deg, #68754b44 0 1px, transparent 1px 24px)
+        left 22px top 0 / 100% 12px no-repeat,
+        repeating-linear-gradient(0deg, #68754b44 0 1px, transparent 1px 24px)
+        left top 22px / 12px 100% no-repeat;
+}
+.material.paper {
+    --drift-x: -14px;
+    background:
+        linear-gradient(139deg, transparent 62%, #52321139 64%, #e8bf8f77 67%, transparent 71%),
+        repeating-linear-gradient(7deg, #77512b24 0 1px, transparent 1px 4px),
+        linear-gradient(115deg, #b7864d, #e9ca9b 37%, #c4965e 75%, #8e633b);
+    clip-path: polygon(1% 4%, 18% 0, 32% 3%, 57% 1%, 76% 6%, 98% 2%, 100% 78%, 95% 86%, 97% 96%, 59% 98%, 41% 95%, 20% 100%, 0 94%);
+}
+.material.bottle {
+    --drift-duration: 4900ms;
+    background:
+        linear-gradient(90deg, transparent 19%, #eff8dcaa 29%, transparent 34% 72%, #edf7db55 76%, transparent 84%),
+        repeating-linear-gradient(0deg, #36604855 0 2px, transparent 2px 12px) center bottom / 100% 31% no-repeat,
+        repeating-linear-gradient(90deg, #334735 0 2px, #718964 2px 4px) center top / 28% 12% no-repeat,
+        linear-gradient(0deg, transparent 37%, #b1a781 37% 42%, #e4ddbe 42% 59%, #69734b 59% 63%, transparent 63%),
+        linear-gradient(90deg, #55785b, #c6dbc1 42%, #769a77 70%, #3e6349);
+}
+.material.can {
+    --drift-duration: 4100ms;
+    --drift-x: 15px;
+    border: 0;
+    border-radius: 40% 40% 30% 30% / 12% 12% 9% 9%;
+    box-shadow: inset 0 -4px 0 #546b60, inset -5px 0 10px #33473955;
+    background:
+        linear-gradient(78deg, transparent 48%, #384c4c66 51%, #f5f3d366 54%, transparent 57%),
+        linear-gradient(0deg, transparent 18%, #9e563b 18% 70%, transparent 70%),
+        linear-gradient(90deg, #637972, #dae1d4 29%, #a2b4aa 72%, #536c63);
+}
+.material.can::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 15%;
+    border-radius: 50%;
+    border: 2px solid #83958b;
+    background: radial-gradient(ellipse at 59% 50%, #46574f 0 15%, transparent 17%),
+        linear-gradient(#ebefe4, #9baea3);
+}
+body:has(.is-dragging) .material { opacity: .8; }
+@media (max-width: 680px) { .material { opacity: .25; } }
+
+.workspace { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); align-items: start; }
+.panel { padding: clamp(18px, 3vw, 32px); }
+.results { background: #edf0e3; }
+.empty { min-height: 125px; text-align: left; place-content: center start; }
+.empty p { margin: 0 0 6px; }
+.empty p:first-child { color: var(--ink); font-weight: 650; }
+#status:empty { display: none; }
+#formats { margin: 10px 0 16px; }
+@media (max-width: 680px) {
+    .workspace { grid-template-columns: 1fr; }
+    .with-result .results { grid-row: 1; }
+}

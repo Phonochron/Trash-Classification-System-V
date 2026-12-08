@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pilah — Kenali bahan sampah</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='script.js', v='2') }}"></script>
 </head>
 <body>
 <div class="material-field" aria-hidden="true">
@@ -15,9 +15,9 @@
     <header class="hero">
         <p class="brand"><span aria-hidden="true">↻</span> PILAH</p>
         <h1>Ini sampah<br><em>jenis apa?</em></h1>
-        <p>Unggah foto satu benda dengan pencahayaan yang cukup dan latar yang sederhana.</p>
+        <p>Foto satu benda dengan cahaya cukup. Pilah akan membantu memperkirakan jenis bahannya.</p>
     </header>
-    <div class="workspace">
+    <div class="workspace{% if prediction %} with-result{% endif %}">
         <section class="panel" aria-labelledby="upload-title">
             <h2 id="upload-title">Unggah foto</h2>
             <form method="post" enctype="multipart/form-data">
@@ -26,15 +26,15 @@
                     <span id="placeholder"><span class="scan-frame" aria-hidden="true"></span><strong>Pilih atau jatuhkan foto</strong></span>
                     <img id="preview" alt="Pratinjau foto pilihan" hidden>
                 </label>
-                <p id="formats">JPG, PNG, BMP, atau WebP · batas unggahan 4 MB</p>
+                <p id="formats">Klik kotak untuk memilih foto, atau seret file ke dalamnya. Untuk menempel, salin gambar lalu tekan Ctrl+V (⌘V di Mac).<br>Format: JPG, PNG, BMP, atau WebP. Ukuran kurang dari 4 MB.</p>
                 <p id="status" role="status"></p>
-                <button class="clear-photo" type="button" hidden>Hapus foto</button>
+                <button class="clear-photo" type="button" hidden>Hapus pilihan</button>
                 <button type="submit">Analisis foto <span aria-hidden="true">↗</span></button>
             </form>
             {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
         </section>
         <section class="panel results{% if prediction %} has-result{% endif %}" aria-labelledby="result-title">
-            <h2 id="result-title">Hasil pemindaian</h2>
+            <h2 id="result-title" tabindex="-1">Hasil analisis</h2>
             {% if prediction %}
                 <p class="prediction">{{ prediction }}</p>
                 <p class="score">Skor model (belum terkalibrasi): {{ "%.2f"|format(confidence) }}%</p>
