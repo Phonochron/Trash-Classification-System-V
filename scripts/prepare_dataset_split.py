@@ -9,7 +9,7 @@ root = Path(
     os.environ.get("TRASH_PROJECT_ROOT", Path(__file__).resolve().parent.parent)
 )
 source = root / "dataset" / "garbage_classification"
-out = Path(os.environ.get("TRASH_SPLIT_OUTPUT", root / "reports" / "stage3"))
+out = Path(os.environ.get("TRASH_SPLIT_OUTPUT", root / "reports" / "initial_split"))
 out.mkdir(exist_ok=True)
 mapping = {
     "cardboard": "cardboard",

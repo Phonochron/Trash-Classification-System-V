@@ -8,8 +8,8 @@ reports/
 scripts/
 tests/
 research/
-stage4_results/baseline_*
-stage4_results/*.json
-stage4_results/*.pt
+model_artifacts/baseline_*
+model_artifacts/*.json
+model_artifacts/*.pt
 **/__pycache__/
 *.npz

@@ -1,0 +1,6 @@
+# Versions used in the sebelumnya checks; install matching PyTorch CPU/CUDA wheels for the platform.
+numpy==2.4.6
+Pillow==12.3.0
+scikit-learn==1.9.1
+torch==2.11.0
+torchvision==0.26.0

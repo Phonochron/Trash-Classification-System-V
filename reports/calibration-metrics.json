@@ -1,0 +1,263 @@
+{
+  "manifest_sha256": "78c45c3b8ce4dbbe8a56df37d8947272040440782fd25ab740312d5b344e21aa",
+  "model_sha256": "d1157fb23c36d9bb57b316eff3439be58d3710d7122088f4b8a999dbcc136f01",
+  "method": "temperature chosen by validation NLL on a fixed log-spaced grid; ECE uses 10 equal-width confidence bins",
+  "temperature": 1.2730501155464233,
+  "splits": {
+    "validation": {
+      "uncalibrated": {
+        "samples": 1237,
+        "accuracy": 0.9280517380759903,
+        "nll": 0.23274965584278107,
+        "ece_10_bins": 0.019748189223805272,
+        "mean_confidence": 0.9393380880355835,
+        "wrong_above_90_percent": 17,
+        "bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 5,
+            "accuracy": 0.2,
+            "confidence": 0.36713528633117676
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 18,
+            "accuracy": 0.4444444444444444,
+            "confidence": 0.46117210388183594
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 32,
+            "accuracy": 0.5625,
+            "confidence": 0.548159658908844
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 42,
+            "accuracy": 0.5238095238095238,
+            "confidence": 0.6492922306060791
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 56,
+            "accuracy": 0.8392857142857143,
+            "confidence": 0.7540225386619568
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 59,
+            "accuracy": 0.7457627118644068,
+            "confidence": 0.8553824424743652
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 1025,
+            "accuracy": 0.9834146341463414,
+            "confidence": 0.9895807504653931
+          }
+        ]
+      },
+      "temperature_scaled": {
+        "samples": 1237,
+        "accuracy": 0.9280517380759903,
+        "nll": 0.2242109477519989,
+        "ece_10_bins": 0.01301034733279634,
+        "mean_confidence": 0.919370710849762,
+        "wrong_above_90_percent": 11,
+        "bins": [
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 1,
+            "accuracy": 0.0,
+            "confidence": 0.2824457883834839
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 8,
+            "accuracy": 0.375,
+            "confidence": 0.3616484999656677
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 27,
+            "accuracy": 0.37037037037037035,
+            "confidence": 0.45908528566360474
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 40,
+            "accuracy": 0.575,
+            "confidence": 0.554882287979126
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 50,
+            "accuracy": 0.72,
+            "confidence": 0.6476144194602966
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 62,
+            "accuracy": 0.7903225806451613,
+            "confidence": 0.7420547604560852
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 101,
+            "accuracy": 0.8910891089108911,
+            "confidence": 0.8578319549560547
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 948,
+            "accuracy": 0.9883966244725738,
+            "confidence": 0.9857239723205566
+          }
+        ]
+      }
+    },
+    "test": {
+      "uncalibrated": {
+        "samples": 1233,
+        "accuracy": 0.9140308191403081,
+        "nll": 0.2803572714328766,
+        "ece_10_bins": 0.03720348176681596,
+        "mean_confidence": 0.938923180103302,
+        "wrong_above_90_percent": 27,
+        "bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 7,
+            "accuracy": 0.2857142857142857,
+            "confidence": 0.36950722336769104
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 14,
+            "accuracy": 0.6428571428571429,
+            "confidence": 0.46851104497909546
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 40,
+            "accuracy": 0.675,
+            "confidence": 0.5462756156921387
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 32,
+            "accuracy": 0.59375,
+            "confidence": 0.6455237865447998
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 55,
+            "accuracy": 0.6,
+            "confidence": 0.753309428691864
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 73,
+            "accuracy": 0.7123287671232876,
+            "confidence": 0.8516369462013245
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 1012,
+            "accuracy": 0.9733201581027668,
+            "confidence": 0.9905506372451782
+          }
+        ]
+      },
+      "temperature_scaled": {
+        "samples": 1233,
+        "accuracy": 0.9140308191403081,
+        "nll": 0.26287877559661865,
+        "ece_10_bins": 0.021040029310155292,
+        "mean_confidence": 0.9181268811225891,
+        "wrong_above_90_percent": 19,
+        "bins": [
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 1,
+            "accuracy": 0.0,
+            "confidence": 0.2898089587688446
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 8,
+            "accuracy": 0.375,
+            "confidence": 0.3593125343322754
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 28,
+            "accuracy": 0.6071428571428571,
+            "confidence": 0.46251511573791504
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 45,
+            "accuracy": 0.6888888888888889,
+            "confidence": 0.5495352149009705
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 51,
+            "accuracy": 0.5882352941176471,
+            "confidence": 0.6554046273231506
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 69,
+            "accuracy": 0.6666666666666666,
+            "confidence": 0.7569629549980164
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 75,
+            "accuracy": 0.84,
+            "confidence": 0.8562885522842407
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 956,
+            "accuracy": 0.9801255230125523,
+            "confidence": 0.9846535921096802
+          }
+        ]
+      }
+    }
+  },
+  "note": "Internal data only. Test split was partially seen in data review. No field validation; calibration is not applied to the app."
+}

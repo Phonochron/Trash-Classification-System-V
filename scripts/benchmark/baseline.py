@@ -16,10 +16,10 @@ sys.path.insert(0, str(root))
 from research.feature_extraction import extract_features_from_image
 
 cv2.setNumThreads(1)
-manifest = root / "reports/stage3_review/manifest.csv"
+manifest = root / "reports/reviewed_split/manifest.csv"
 rows = list(csv.DictReader(manifest.open(encoding="utf8")))
 classes = ["cardboard", "glass", "metal", "paper", "plastic", "trash"]
-out = Path("stage4_results")
+out = Path("model_artifacts")
 out.mkdir(exist_ok=True)
 
 

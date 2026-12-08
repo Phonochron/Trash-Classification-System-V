@@ -14,7 +14,7 @@ from trash_classifier.model import create_model, load_model
 
 
 class PipelineTests(unittest.TestCase):
-    def test_preprocessing_matches_stage4(self):
+    def test_preprocessing_matches_benchmark(self):
         image = Image.new("RGB", (80, 120), (30, 110, 230))
         reference = transforms.Compose(
             [

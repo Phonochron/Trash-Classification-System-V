@@ -1,4 +1,4 @@
-﻿# Review kandidat kemiripan — Stage 3
+# Review kandidat kemiripan
 
 ## Cakupan dan keputusan
 
@@ -18,4 +18,4 @@ Selain itu, enam file pada tiga kelompok hash identik dengan label berbeda tetap
 
 Review manual bersifat penilaian visual dan dapat keliru. Empat kelompok uncertain belum diputuskan di tingkat pasangan; grup besar dapat dipecah melalui review lebih mendalam. Kandidat berasal dari ambang heuristik tertentu, sehingga gambar terkait di luar daftar dapat terlewat. Jangan menyatakan dataset bebas kebocoran atau aman digunakan tanpa evaluasi independen. Saat membandingkan model, simpan satu manifest yang sama; jangan gunakan test untuk memilih model. Test harus dianggap bagian dari data yang terlihat saat pemeriksaan kualitas ini, bukan evaluasi eksternal buta. Gunakan tambahan data lapangan independen untuk menilai generalisasi. Enam kelas adalah baseline, bukan taksonomi final; trash tidak boleh digunakan sebagai penanganan universal termasuk baterai.
 
-Script membaca SHA yang tercatat, bukan memvalidasi file lagi. Sebelum training verifikasi hash file terhadap manifest; jika berubah, evaluasi ulang split dan dokumentasikan. `requirements-stage3.txt` mencatat versi yang digunakan.
+Script membaca SHA yang tercatat, bukan memvalidasi file lagi. Sebelum training verifikasi hash file terhadap manifest; jika berubah, evaluasi ulang split dan dokumentasikan. `requirements-data.txt` mencatat versi yang digunakan.

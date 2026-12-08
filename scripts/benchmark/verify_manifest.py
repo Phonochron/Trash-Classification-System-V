@@ -2,7 +2,7 @@ import csv, hashlib, concurrent.futures, json, time, os
 from pathlib import Path
 
 root = Path(os.environ.get("TRASH_PROJECT_ROOT", Path(__file__).resolve().parents[2]))
-p = root / "reports/stage3_review/manifest.csv"
+p = root / "reports/reviewed_split/manifest.csv"
 rows = list(csv.DictReader(p.open(encoding="utf8")))
 
 

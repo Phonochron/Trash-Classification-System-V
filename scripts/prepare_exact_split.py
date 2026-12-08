@@ -5,8 +5,8 @@ import numpy as np
 from sklearn.model_selection import StratifiedGroupKFold
 
 root = Path(__file__).resolve().parent.parent
-src = root / "reports/stage3/manifest.csv"
-out = root / "reports/stage3_exact"
+src = root / "reports/initial_split/manifest.csv"
+out = root / "reports/exact_duplicate_split"
 out.mkdir(exist_ok=True)
 with src.open(encoding="utf-8", newline="") as f:
     rows = list(csv.DictReader(f))

@@ -18,8 +18,8 @@ class AppTests(unittest.TestCase):
         from trash_classifier.inference import Predictor as TorchPredictor
         from trash_classifier.web_inference import Predictor as OnnxPredictor, preprocess_image
 
-        torch_model = TorchPredictor("stage4_results/mobilenet_v3_small.pt")
-        onnx_model = OnnxPredictor("stage4_results/mobilenet_v3_small.onnx")
+        torch_model = TorchPredictor("model_artifacts/mobilenet_v3_small.pt")
+        onnx_model = OnnxPredictor("model_artifacts/mobilenet_v3_small.onnx")
         for size in ((80, 100), (101, 80), (224, 224)):
             image = Image.new("RGB", size, (17, 123, 211))
             np.testing.assert_allclose(preprocess_image(image)[0], torch_preprocess(image).numpy(), atol=1e-6)

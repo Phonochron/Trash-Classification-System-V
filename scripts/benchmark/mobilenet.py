@@ -15,10 +15,10 @@ from sklearn.metrics import (
 )
 
 root = Path(os.environ["TRASH_PROJECT_ROOT"])
-manifest = root / "reports/stage3_review/manifest.csv"
+manifest = root / "reports/reviewed_split/manifest.csv"
 rows = list(csv.DictReader(manifest.open(encoding="utf8")))
 classes = ["cardboard", "glass", "metal", "paper", "plastic", "trash"]
-out = Path("stage4_results")
+out = Path("model_artifacts")
 out.mkdir(exist_ok=True)
 random.seed(42)
 np.random.seed(42)

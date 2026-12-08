@@ -1,4 +1,4 @@
-﻿# Stage 2 — Audit dataset
+# Audit dataset
 
 Audit read-only pada dataset lokal. Notebook: `notebooks/01_dataset_exploration.ipynb`. Audit dilaksanakan menggunakan Python 3.11, Pillow, pandas, nbformat dan nbclient; kernel memerlukan ipykernel.
 
@@ -16,7 +16,7 @@ Kandidat sumber adalah Kaggle `mostafaabla/garbage-classification`: https://www.
 
 Tidak dilakukan analisis near-duplicate, pemeriksaan manual seluruh label, training, evaluasi model, atau perubahan pada gambar. Keputusan enam versus dua belas kelas dan arti operasional `trash` masih terbuka. Pisahkan baterai dari saran pembuangan umum sampai kategori dan panduan penanganan disepakati.
 
-## Tindak lanjut Stage 3
+## Tindak lanjut
 
 1. Tetapkan taksonomi kelas berdasarkan kebutuhan pengguna dan kemampuan dataset, termasuk perlakuan baterai dan limbah biologis.
 2. Selidiki tiga konflik label dan near-duplicate sebelum membuat split berdasarkan grup.

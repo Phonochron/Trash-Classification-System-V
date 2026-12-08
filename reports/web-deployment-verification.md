@@ -1,11 +1,11 @@
-# Stage 6 — Fondasi web dan persiapan Vercel
+# Fondasi web dan persiapan Vercel
 
 Fondasi web dan pengujian HTTP lokal telah dilaksanakan. Verifikasi interaksi browser dan deployment dari commit terbaru masih tertunda, sehingga laporan ini tidak menyatakan keduanya telah lulus.
 
 ## Implementasi
 
 - `app/index.py` menyediakan entrypoint Flask untuk Vercel; `vercel.json` menyertakan model MobileNet dalam format ONNX. Aset CSS dan JavaScript berada di `public/static/` dan juga dilayani Flask untuk pengembangan lokal.
-- `.vercelignore` mengecualikan dataset, checkpoint PyTorch, arsip lokal, notebook, laporan, pengujian, dan artefak benchmark dari pengiriman CLI. Pengecualian ini tidak menghapus file lokal. Model `stage4_results/mobilenet_v3_small.onnx` dibutuhkan saat runtime web.
+- `.vercelignore` mengecualikan dataset, checkpoint PyTorch, arsip lokal, notebook, laporan, pengujian, dan artefak benchmark dari pengiriman CLI. Pengecualian ini tidak menghapus file lokal. Model `model_artifacts/mobilenet_v3_small.onnx` dibutuhkan saat runtime web.
 - Request dibatasi 4 MiB. Gambar yang melebihi 20 juta piksel ditolak sebelum didekode penuh. Preview dibatasi 768 × 768 piksel, dikodekan ulang sebagai JPEG, dan memiliki batas byte agar respons tidak membesar seiring ukuran unggahan. Gambar diproses dalam memori.
 
 ## Verifikasi lokal

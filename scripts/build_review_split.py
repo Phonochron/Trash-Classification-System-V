@@ -5,9 +5,9 @@ import numpy as np
 from sklearn.model_selection import StratifiedGroupKFold
 
 root = Path(__file__).resolve().parent.parent
-source = root / "reports/stage3_exact/manifest.csv"
-review = root / "reports/stage3_review/review_decisions.csv"
-out = root / "reports/stage3_review"
+source = root / "reports/exact_duplicate_split/manifest.csv"
+review = root / "reports/reviewed_split/review_decisions.csv"
+out = root / "reports/reviewed_split"
 with source.open(encoding="utf8", newline="") as f:
     rows = list(csv.DictReader(f))
 with review.open(encoding="utf8", newline="") as f:
