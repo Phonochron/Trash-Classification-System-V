@@ -5,7 +5,17 @@ app_port: 7860
 pinned: false
 ---
 
-# Trash Classification System
+# Pilah AI — Trash Classification
+
+> **A single-image waste classification prototype powered by MobileNetV3 Small.**
+
+[Live demo](https://pilah-ai.vercel.app/) · [Project structure](#struktur-proyek) · [Local setup](#menjalankan-aplikasi) · [Training and evaluation](#training-dan-evaluasi) · [Tests](#pengujian)
+
+Upload a photo to estimate one of six categories: cardboard, glass, metal, paper, plastic, or trash. The Flask application runs an ONNX model through ONNX Runtime.
+
+**Evaluation and scope:** The documented MobileNet model reached 92.81% validation accuracy and 91.48% accuracy on 1,233 internal test images. The internal test was partially seen during data review and is not a blind external evaluation. Scores are not calibrated; out-of-scope images are still assigned a class. This prototype is not disposal guidance. See the [benchmark](reports/model-benchmark.md).
+
+**Stack:** Python · PyTorch · ONNX Runtime · Flask
 
 Aplikasi Flask yang mengklasifikasikan gambar sampah menggunakan MobileNetV3 Small. Enam kelas saat ini adalah cardboard, glass, metal, paper, plastic, dan trash. Skor model belum terkalibrasi; model tetap memilih salah satu kelas ketika gambar berada di luar cakupannya.
 
