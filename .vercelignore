@@ -10,5 +10,6 @@ tests/
 research/
 stage4_results/baseline_*
 stage4_results/*.json
+stage4_results/*.pt
 **/__pycache__/
 *.npz

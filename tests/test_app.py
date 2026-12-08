@@ -12,6 +12,22 @@ class AppTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
+    def test_web_model_matches_training_model(self):
+        import numpy as np
+        from trash_classifier.data import preprocess_image as torch_preprocess
+        from trash_classifier.inference import Predictor as TorchPredictor
+        from trash_classifier.web_inference import Predictor as OnnxPredictor, preprocess_image
+
+        torch_model = TorchPredictor("stage4_results/mobilenet_v3_small.pt")
+        onnx_model = OnnxPredictor("stage4_results/mobilenet_v3_small.onnx")
+        for size in ((80, 100), (101, 80), (224, 224)):
+            image = Image.new("RGB", size, (17, 123, 211))
+            np.testing.assert_allclose(preprocess_image(image)[0], torch_preprocess(image).numpy(), atol=1e-6)
+            actual = {item["class_name"]: item["score"] for item in onnx_model.predict(image)}
+            expected = {item["class_name"]: item["score"] for item in torch_model.predict(image)}
+            for name in expected:
+                self.assertAlmostEqual(actual[name], expected[name], delta=1e-5)
+
     def test_home_and_prediction(self):
         from app.index import app as vercel_app
 

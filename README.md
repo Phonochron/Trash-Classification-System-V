@@ -47,8 +47,7 @@ pip install -r requirements.txt
 python run.py
 ```
 
-Buka `http://127.0.0.1:5000`. Model dimuat dari `stage4_results/mobilenet_v3_small.pt`. Request dibatasi 4 MB dan gambar diproses dalam memori.
-Dependensi web memakai wheel PyTorch CPU resmi. Untuk training GPU gunakan environment terpisah dengan versi PyTorch dan CUDA yang sesuai; lihat `requirements-stage5.txt` dan laporan Stage 5.
+Buka `http://127.0.0.1:5000`. Web menggunakan `stage4_results/mobilenet_v3_small.onnx` melalui ONNX Runtime. Request dibatasi 4 MB dan gambar diproses dalam memori. Checkpoint PyTorch tetap digunakan untuk training dan evaluasi; gunakan environment terpisah sesuai `requirements-stage5.txt`.
 
 ## Training dan evaluasi
 
@@ -63,4 +62,4 @@ pip install -r requirements-stage5.txt
 python -m unittest discover -s tests -v
 ```
 
-Dependensi web pada `requirements.txt` juga diperlukan untuk test Flask. Dockerfile menggunakan `gunicorn app:app`; build Docker belum diverifikasi. Hasil pengujian preview Vercel dan batasannya dicatat di `reports/stage-6-verification.md`.
+Dependensi web pada `requirements.txt` juga diperlukan untuk test Flask. Dockerfile menggunakan `gunicorn app:app`; hasil build dan pengujian container dicatat bersama batasan preview Vercel di `reports/stage-6-verification.md`.
