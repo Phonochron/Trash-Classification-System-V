@@ -8,3 +8,5 @@ model/*.npz
 
 .local_archive/
 app/static/uploads/
+.agents/
+skills-lock.json
