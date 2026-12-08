@@ -9,11 +9,11 @@
 
     <main class="page">
         <section class="hero">
-            <div class="hero-badge">Traditional Machine Learning</div>
+            <div class="hero-badge">MobileNetV3 Small</div>
             <h1>Trash Classification System</h1>
             <p>
                 Upload an image of waste and the system will classify it using
-                HOG, Color Histogram, LBP, Shape Features, and XGBoost.
+                a MobileNetV3 Small image classifier.
             </p>
         </section>
 
@@ -21,7 +21,7 @@
             <div class="upload-card">
                 <h2>Upload Waste Image</h2>
                 <p class="subtitle">
-                    Supported formats: JPG, JPEG, PNG, BMP, and WEBP.
+                    Supported formats: JPG, JPEG, PNG, BMP, and WEBP. Maximum size: 4 MB.
                 </p>
 
                 <form method="POST" enctype="multipart/form-data" class="upload-form">
@@ -62,7 +62,7 @@
 
                         {% if confidence %}
                             <p class="confidence">
-                                Confidence score: {{ "%.2f"|format(confidence) }}%
+                                Model score (not calibrated): {{ "%.2f"|format(confidence) }}%
                             </p>
                         {% endif %}
                     </div>

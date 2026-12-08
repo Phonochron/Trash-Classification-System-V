@@ -1,11 +1,6 @@
 flask
 gunicorn
-opencv-python-headless
-scikit-image
-scikit-learn
-xgboost
-numpy
-matplotlib
-seaborn
-tqdm
-joblib
+numpy==2.4.6
+Pillow==12.3.0
+torch==2.11.0
+torchvision==0.26.0
