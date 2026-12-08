@@ -16,10 +16,13 @@ def image_transform(training=False):
     operations = [transforms.Resize(256), transforms.CenterCrop(224)]
     if training:
         operations.append(transforms.RandomHorizontalFlip())
-    return transforms.Compose(operations + [
-        transforms.ToTensor(),
-        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
-    ])
+    return transforms.Compose(
+        operations
+        + [
+            transforms.ToTensor(),
+            transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+        ]
+    )
 
 
 def preprocess_image(image, training=False):
@@ -38,10 +41,18 @@ def load_manifest(root, manifest, verify_hashes=True):
             raise ValueError("Kolom manifest tidak lengkap.")
         relative = Path(row["path"])
         path = (root / relative).resolve()
-        if relative.is_absolute() or not path.is_relative_to(root) or row["path"] in paths:
+        if (
+            relative.is_absolute()
+            or not path.is_relative_to(root)
+            or row["path"] in paths
+        ):
             raise ValueError(f"Path tidak valid atau duplikat: {relative}")
         paths.add(row["path"])
-        if row["label"] not in CLASSES or row["split"] not in SPLITS or not row["group_id"]:
+        if (
+            row["label"] not in CLASSES
+            or row["split"] not in SPLITS
+            or not row["group_id"]
+        ):
             raise ValueError(f"Label, split, atau grup tidak valid: {relative}")
         for mapping, key in ((groups, row["group_id"]), (hashes, row["sha256"])):
             if key in mapping and mapping[key] != row["split"]:

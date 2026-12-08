@@ -19,7 +19,10 @@ def create_model(pretrained=False):
 def load_model(checkpoint_path, device="cpu"):
     checkpoint_path = Path(checkpoint_path)
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-    if not isinstance(checkpoint, dict) or tuple(checkpoint.get("classes", ())) != CLASSES:
+    if (
+        not isinstance(checkpoint, dict)
+        or tuple(checkpoint.get("classes", ())) != CLASSES
+    ):
         raise ValueError("Kelas checkpoint tidak sesuai dengan pipeline.")
     if not isinstance(checkpoint.get("state_dict"), dict):
         raise ValueError("Checkpoint tidak memiliki state_dict yang valid.")

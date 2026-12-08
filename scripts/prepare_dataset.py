@@ -3,41 +3,35 @@ import shutil
 from pathlib import Path
 from tqdm import tqdm
 
-RAW_DATASET_CANDIDATES = [
-    Path("dataset/garbage_classification")
-]
+# Kandidat dataset mentah
+RAW_DATASET_CANDIDATES = [Path("dataset/garbage_classification")]
 RAW_DATASET_DIR = next(
     (path for path in RAW_DATASET_CANDIDATES if path.exists()),
-    RAW_DATASET_CANDIDATES[0]
+    RAW_DATASET_CANDIDATES[0],
 )
 FINAL_DATASET_DIR = Path("dataset/final")
 
-FINAL_CLASSES = [
-    "cardboard",
-    "glass",
-    "metal",
-    "paper",
-    "plastic",
-    "trash"
-]
+# Kelas final
+FINAL_CLASSES = ["cardboard", "glass", "metal", "paper", "plastic", "trash"]
 
+# Mapping kelas
 CLASS_MAPPING = {
     "cardboard": "cardboard",
     "paper": "paper",
     "metal": "metal",
     "plastic": "plastic",
-
     "green-glass": "glass",
     "brown-glass": "glass",
     "white-glass": "glass",
     "glass": "glass",
-
-    "trash": "trash"
+    "trash": "trash",
 }
 
+# Format gambar
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
 
+# Reset folder final
 def reset_final_folder():
     if FINAL_DATASET_DIR.exists():
         shutil.rmtree(FINAL_DATASET_DIR)
@@ -47,6 +41,7 @@ def reset_final_folder():
         class_dir.mkdir(parents=True, exist_ok=True)
 
 
+# Cari folder kelas
 def find_class_folders(raw_dir):
     found = {}
 
@@ -56,7 +51,8 @@ def find_class_folders(raw_dir):
 
         if folder_name in CLASS_MAPPING:
             image_files = [
-                file for file in root_path.iterdir()
+                file
+                for file in root_path.iterdir()
                 if file.is_file() and file.suffix.lower() in IMAGE_EXTENSIONS
             ]
 
@@ -66,6 +62,7 @@ def find_class_folders(raw_dir):
     return found
 
 
+# Salin gambar
 def copy_images_to_final(class_folders):
     counts = {class_name: 0 for class_name in FINAL_CLASSES}
 
@@ -74,7 +71,8 @@ def copy_images_to_final(class_folders):
         target_folder = FINAL_DATASET_DIR / target_class
 
         image_files = [
-            file for file in source_folder.iterdir()
+            file
+            for file in source_folder.iterdir()
             if file.is_file() and file.suffix.lower() in IMAGE_EXTENSIONS
         ]
 
@@ -92,6 +90,7 @@ def copy_images_to_final(class_folders):
     return counts
 
 
+# Tampilkan jumlah data
 def print_final_counts():
     print("\nFinal dataset count:")
 
@@ -101,7 +100,8 @@ def print_final_counts():
         class_dir = FINAL_DATASET_DIR / class_name
 
         files = [
-            file for file in class_dir.iterdir()
+            file
+            for file in class_dir.iterdir()
             if file.is_file() and file.suffix.lower() in IMAGE_EXTENSIONS
         ]
 
@@ -111,6 +111,7 @@ def print_final_counts():
     print("Total:", total)
 
 
+# Pipeline persiapan dataset
 def main():
     if not RAW_DATASET_DIR.exists():
         raise FileNotFoundError(
@@ -139,11 +140,12 @@ def main():
         "green-glass",
         "brown-glass",
         "white-glass",
-        "trash"
+        "trash",
     ]
 
     important_missing = [
-        class_name for class_name in important_classes
+        class_name
+        for class_name in important_classes
         if class_name not in class_folders
     ]
 

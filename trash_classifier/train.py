@@ -27,7 +27,11 @@ def main():
     parser.add_argument("--epochs", type=int, default=6)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--device", default="cpu")
-    parser.add_argument("--smoke", action="store_true", help="Use 32 train and 32 validation images; no pretrained weights.")
+    parser.add_argument(
+        "--smoke",
+        action="store_true",
+        help="Use 32 train and 32 validation images; no pretrained weights.",
+    )
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 1:
         parser.error("epochs and batch-size must be positive")
@@ -45,16 +49,24 @@ def main():
     torch.set_num_threads(4)
     device = torch.device(args.device)
     train_data = Subset(train, range(min(32, len(train)))) if args.smoke else train
-    val_data = Subset(validation, range(min(32, len(validation)))) if args.smoke else validation
+    val_data = (
+        Subset(validation, range(min(32, len(validation))))
+        if args.smoke
+        else validation
+    )
     train_loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True)
     val_loader = DataLoader(val_data, batch_size=args.batch_size)
     model = create_model(pretrained=not args.smoke)
     for parameter in model.features.parameters():
         parameter.requires_grad = False
     model.to(device)
-    weights = torch.tensor([len(train) / (len(CLASSES) * counts[c]) for c in CLASSES], device=device)
+    weights = torch.tensor(
+        [len(train) / (len(CLASSES) * counts[c]) for c in CLASSES], device=device
+    )
     criterion = nn.CrossEntropyLoss(weight=weights)
-    optimizer = torch.optim.AdamW(model.classifier.parameters(), lr=0.001, weight_decay=0.0001)
+    optimizer = torch.optim.AdamW(
+        model.classifier.parameters(), lr=0.001, weight_decay=0.0001
+    )
     args.output_dir.mkdir(parents=True, exist_ok=False)
     best = -1.0
     history = []
@@ -73,27 +85,54 @@ def main():
             for images, labels in val_loader:
                 truth.extend(labels.tolist())
                 prediction.extend(model(images.to(device)).argmax(1).cpu().tolist())
-        score = f1_score(truth, prediction, labels=list(range(len(CLASSES))), average="macro", zero_division=0)
+        score = f1_score(
+            truth,
+            prediction,
+            labels=list(range(len(CLASSES))),
+            average="macro",
+            zero_division=0,
+        )
         history.append({"epoch": epoch, "validation_macro_f1": score})
         print(json.dumps(history[-1]), flush=True)
         if score > best:
             best = score
-            torch.save({"state_dict": model.state_dict(), "classes": list(CLASSES), "epoch": epoch},
-                       args.output_dir / "model.pt")
+            torch.save(
+                {
+                    "state_dict": model.state_dict(),
+                    "classes": list(CLASSES),
+                    "epoch": epoch,
+                },
+                args.output_dir / "model.pt",
+            )
     metadata = {
         "manifest_sha256": hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
-        "seed": 42, "epochs": args.epochs, "batch_size": args.batch_size,
-        "smoke": args.smoke, "pretrained": not args.smoke, "device": str(device),
-        "train_samples": len(train_data), "validation_samples": len(val_data),
-        "architecture": "mobilenet_v3_small", "classes": list(CLASSES),
+        "seed": 42,
+        "epochs": args.epochs,
+        "batch_size": args.batch_size,
+        "smoke": args.smoke,
+        "pretrained": not args.smoke,
+        "device": str(device),
+        "train_samples": len(train_data),
+        "validation_samples": len(val_data),
+        "architecture": "mobilenet_v3_small",
+        "classes": list(CLASSES),
         "preprocessing": "EXIF transpose, RGB, resize 256, center crop 224, ImageNet normalization",
         "augmentation": "random horizontal flip (train only)",
-        "optimizer": "AdamW", "learning_rate": 0.001, "weight_decay": 0.0001,
-        "checkpoint_sha256": hashlib.sha256((args.output_dir / "model.pt").read_bytes()).hexdigest(),
-        "torch_version": str(torch.__version__), "torchvision_version": str(torchvision.__version__),
-        "numpy_version": np.__version__, "pillow_version": pillow_version, "history": history,
+        "optimizer": "AdamW",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "checkpoint_sha256": hashlib.sha256(
+            (args.output_dir / "model.pt").read_bytes()
+        ).hexdigest(),
+        "torch_version": str(torch.__version__),
+        "torchvision_version": str(torchvision.__version__),
+        "numpy_version": np.__version__,
+        "pillow_version": pillow_version,
+        "history": history,
     }
-    (args.output_dir / "training.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    (args.output_dir / "training.json").write_text(
+        json.dumps(metadata, indent=2), encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

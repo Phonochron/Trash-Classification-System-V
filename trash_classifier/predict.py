@@ -18,7 +18,15 @@ def main():
     predictor = Predictor(args.checkpoint, args.device)
     with Image.open(args.image) as image:
         results = predictor.predict(image)
-    print(json.dumps({"predictions": results, "note": "Softmax scores are not calibrated confidence."}, indent=2))
+    print(
+        json.dumps(
+            {
+                "predictions": results,
+                "note": "Softmax scores are not calibrated confidence.",
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

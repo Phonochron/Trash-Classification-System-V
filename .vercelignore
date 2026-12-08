@@ -1,0 +1,14 @@
+dataset/
+.local_archive/
+.agents/
+.venv/
+.ruff_cache/
+notebooks/
+reports/
+scripts/
+tests/
+research/
+stage4_results/baseline_*
+stage4_results/*.json
+**/__pycache__/
+*.npz

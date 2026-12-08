@@ -21,4 +21,6 @@ class Predictor:
         if not torch.isfinite(probabilities).all():
             raise ValueError("Model menghasilkan skor yang tidak valid.")
         order = probabilities.argsort(descending=True).tolist()
-        return [{"class_name": CLASSES[i], "score": float(probabilities[i])} for i in order]
+        return [
+            {"class_name": CLASSES[i], "score": float(probabilities[i])} for i in order
+        ]

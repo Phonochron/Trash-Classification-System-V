@@ -16,10 +16,14 @@ from trash_classifier.model import create_model, load_model
 class PipelineTests(unittest.TestCase):
     def test_preprocessing_matches_stage4(self):
         image = Image.new("RGB", (80, 120), (30, 110, 230))
-        reference = transforms.Compose([
-            transforms.Resize(256), transforms.CenterCrop(224), transforms.ToTensor(),
-            transforms.Normalize([.485, .456, .406], [.229, .224, .225]),
-        ])(ImageOps.exif_transpose(image).convert("RGB"))
+        reference = transforms.Compose(
+            [
+                transforms.Resize(256),
+                transforms.CenterCrop(224),
+                transforms.ToTensor(),
+                transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+            ]
+        )(ImageOps.exif_transpose(image).convert("RGB"))
         torch.testing.assert_close(preprocess_image(image), reference, rtol=0, atol=0)
 
     def test_manifest_hash_and_leakage_validation(self):
@@ -29,13 +33,21 @@ class PipelineTests(unittest.TestCase):
             digest = hashlib.sha256((root / "a.png").read_bytes()).hexdigest()
             manifest = root / "manifest.csv"
             fields = ["path", "label", "split", "sha256", "group_id"]
-            row = dict(path="a.png", label="paper", split="validation", sha256=digest, group_id="g")
+            row = dict(
+                path="a.png",
+                label="paper",
+                split="validation",
+                sha256=digest,
+                group_id="g",
+            )
             with manifest.open("w", newline="", encoding="utf-8") as file:
                 writer = csv.DictWriter(file, fieldnames=fields)
                 writer.writeheader()
                 writer.writerow(row)
             rows = load_manifest(root, manifest)
-            self.assertEqual(ImageDataset(root, rows, "validation")[0][0].shape, (3, 224, 224))
+            self.assertEqual(
+                ImageDataset(root, rows, "validation")[0][0].shape, (3, 224, 224)
+            )
             (root / "a.png").write_bytes(b"changed")
             with self.assertRaisesRegex(ValueError, "Hash"):
                 load_manifest(root, manifest)
@@ -48,7 +60,10 @@ class PipelineTests(unittest.TestCase):
     def test_prediction_scores_and_checkpoint_class_order(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "model.pt"
-            torch.save({"state_dict": create_model().state_dict(), "classes": list(CLASSES)}, path)
+            torch.save(
+                {"state_dict": create_model().state_dict(), "classes": list(CLASSES)},
+                path,
+            )
             predictor = Predictor(path)
             scores = predictor.predict(Image.new("RGB", (50, 100)))
             self.assertEqual({item["class_name"] for item in scores}, set(CLASSES))

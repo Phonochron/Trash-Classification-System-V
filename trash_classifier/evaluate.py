@@ -6,7 +6,12 @@ import json
 from pathlib import Path
 
 import torch
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
+)
 from torch.utils.data import DataLoader
 
 from .data import CLASSES, ImageDataset, load_manifest
@@ -35,12 +40,23 @@ def main():
             prediction.extend(model(images.to(args.device)).argmax(1).cpu().tolist())
     indices = list(range(len(CLASSES)))
     report = {
-        "split": args.split, "samples": len(dataset),
+        "split": args.split,
+        "samples": len(dataset),
         "accuracy": accuracy_score(truth, prediction),
-        "macro_f1": f1_score(truth, prediction, labels=indices, average="macro", zero_division=0),
-        "classification_report": classification_report(truth, prediction, labels=indices,
-                                                        target_names=CLASSES, output_dict=True, zero_division=0),
-        "confusion_matrix": confusion_matrix(truth, prediction, labels=indices).tolist(),
+        "macro_f1": f1_score(
+            truth, prediction, labels=indices, average="macro", zero_division=0
+        ),
+        "classification_report": classification_report(
+            truth,
+            prediction,
+            labels=indices,
+            target_names=CLASSES,
+            output_dict=True,
+            zero_division=0,
+        ),
+        "confusion_matrix": confusion_matrix(
+            truth, prediction, labels=indices
+        ).tolist(),
         "manifest_sha256": hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
         "checkpoint_sha256": hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),
         "checkpoint_epoch": checkpoint.get("epoch"),
@@ -49,8 +65,16 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as file:
         json.dump(report, file, indent=2)
-    print(json.dumps({"accuracy": report["accuracy"], "macro_f1": report["macro_f1"],
-                      "samples": report["samples"]}, indent=2))
+    print(
+        json.dumps(
+            {
+                "accuracy": report["accuracy"],
+                "macro_f1": report["macro_f1"],
+                "samples": report["samples"],
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

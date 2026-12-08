@@ -1,7 +1,5 @@
----
+﻿---
 title: Trash Classification
-colorFrom: purple
-colorTo: pink
 sdk: docker
 app_port: 7860
 pinned: false
@@ -9,139 +7,60 @@ pinned: false
 
 # Trash Classification System
 
-Trash Classification System adalah aplikasi web berbasis Flask untuk mengklasifikasikan gambar sampah. Aplikasi menggunakan model MobileNetV3 Small hasil eksperimen Stage 4. Model XGBoost dan fitur manual tetap didokumentasikan sebagai pembanding penelitian.
+Aplikasi Flask yang mengklasifikasikan gambar sampah menggunakan MobileNetV3 Small. Enam kelas saat ini adalah cardboard, glass, metal, paper, plastic, dan trash. Skor model belum terkalibrasi; model tetap memilih salah satu kelas ketika gambar berada di luar cakupannya.
 
-## Fitur
+## Struktur proyek
 
-- Upload gambar sampah melalui web.
-- Klasifikasi ke dalam kelas: cardboard, glass, metal, paper, plastic, dan trash.
-- Menampilkan kelas prediksi, skor model yang belum terkalibrasi, dan tiga prediksi teratas.
-- Menggunakan preprocessing yang sama dengan pipeline MobileNet dan tidak menyimpan file unggahan.
-- Skor softmax belum terkalibrasi; objek di luar enam kelas tetap dapat diberi prediksi.
-- Mendukung deployment menggunakan Docker.
-
-## Struktur Project
-
-```txt
+```text
 .
-|-- app.py                  # Aplikasi Flask
-|-- feature_extraction.py   # Ekstraksi fitur gambar
-|-- trash_classifier/      # Pipeline MobileNet: training, evaluasi, prediksi
-|-- prepare_dataset.py      # Persiapan dan mapping dataset
-|-- requirements.txt        # Dependency Python
-|-- Dockerfile              # Konfigurasi Docker
-|-- templates/              # Tampilan HTML
-|-- static/                 # CSS dan JavaScript
-|-- stage4_results/         # Model terpilih dan hasil eksperimen
-`-- dataset/                # Dataset training lokal
+├── app/                  # Rute Flask dan template
+├── public/static/        # CSS dan JavaScript, termasuk untuk Vercel
+├── trash_classifier/     # Preprocessing, training, evaluasi, dan inference
+├── research/             # Ekstraksi fitur untuk baseline XGBoost
+├── notebooks/            # Eksplorasi dataset dan perbandingan model
+├── scripts/              # Persiapan data dan script eksperimen
+├── reports/              # Manifest, hasil evaluasi, dan laporan
+├── stage4_results/       # Checkpoint MobileNet dan hasil eksperimen
+├── tests/                # Pengujian aplikasi dan pipeline
+├── dataset/              # Dataset lokal; tidak dilacak Git
+├── run.py                # Menjalankan aplikasi lokal
+├── requirements.txt      # Dependensi aplikasi
+├── requirements-stage5.txt # Dependensi training dan evaluasi
+└── Dockerfile
 ```
 
-## Alur Kerja
+`.local_archive/` menyimpan salinan file lama dan artefak sementara dari penataan lokal; folder ini tidak dilacak Git.
 
-1. Pipeline membaca dataset mentah dan manifest yang telah direview.
-2. Pipeline MobileNet melakukan preprocessing gambar sesuai konfigurasi evaluasi.
-3. Pipeline `trash_classifier/` melatih dan mengevaluasi model MobileNet.
-4. Aplikasi Flask memuat `stage4_results/mobilenet_v3_small.pt` untuk prediksi.
-5. Hasil benchmark dan batasannya dijelaskan di `reports/stage-4-benchmark.md`.
+## Notebook
 
-## Dataset
+- `notebooks/01_dataset_exploration.ipynb` memeriksa dataset dan duplikat identik.
+- `notebooks/02_model_comparison.ipynb` menyajikan hasil benchmark Stage 4.
 
-Dataset mentah diletakkan di:
+Buka folder proyek ini di VS Code, lalu buka folder `notebooks` pada Explorer. Untuk menjalankan ulang notebook, pilih kernel Python yang memiliki dependensi yang diperlukan. Dataset tidak disertakan dalam Git; sumber dan lisensinya masih harus diverifikasi.
 
-```txt
-dataset/garbage_classification
-```
+## Menjalankan aplikasi
 
-Opsional: untuk membangun ulang dataset final, jalankan perintah berikut. Script ini menghapus isi `dataset/final` yang sudah ada:
+Gunakan Python 3.11 dan environment virtual yang sesuai:
 
-```bash
-python prepare_dataset.py
-```
-
-Dataset final akan dibuat di:
-
-```txt
-dataset/final
-```
-
-## Training Model
-
-Petunjuk pelatihan, evaluasi, dan prediksi lokal ada di `reports/stage-5-ml-pipeline.md`. Training membutuhkan dataset dan dependensi `requirements-stage5.txt`; output disimpan di direktori baru agar tidak menimpa model sebelumnya.
-
-## Menjalankan Aplikasi Lokal
-
-Install dependency:
-
-```bash
+```powershell
 pip install -r requirements.txt
+python run.py
 ```
 
-Jalankan aplikasi:
+Buka `http://127.0.0.1:5000`. Model dimuat dari `stage4_results/mobilenet_v3_small.pt`. Request dibatasi 4 MB dan gambar diproses dalam memori.
+Dependensi web memakai wheel PyTorch CPU resmi. Untuk training GPU gunakan environment terpisah dengan versi PyTorch dan CUDA yang sesuai; lihat `requirements-stage5.txt` dan laporan Stage 5.
 
-```bash
-python app.py
+## Training dan evaluasi
+
+Petunjuk pipeline ada di `reports/stage-5-ml-pipeline.md`. Training menggunakan `dataset/garbage_classification` dan manifest `reports/stage3_review/manifest.csv`; ia tidak memerlukan folder `dataset/final`. Script `scripts/prepare_dataset.py` bersifat opsional dan **menghapus isi `dataset/final` sebelum membangunnya kembali**.
+
+Benchmark internal dan keterbatasannya ada di `reports/stage-4-benchmark.md`. Data lapangan independen, kalibrasi skor, serta pengujian deployment Vercel masih diperlukan sebelum membuat klaim penggunaan nyata.
+
+## Pengujian
+
+```powershell
+pip install -r requirements-stage5.txt
+python -m unittest discover -s tests -v
 ```
 
-Buka browser:
-
-```txt
-http://127.0.0.1:5000
-```
-
-## Deployment
-
-Project ini dapat dideploy menggunakan Docker, misalnya ke Hugging Face Spaces atau Railway.
-
-File yang perlu ikut deploy:
-
-```txt
-app.py
-trash_classifier/
-requirements.txt
-Dockerfile
-templates/
-static/
-stage4_results/mobilenet_v3_small.pt
-```
-
-File yang tidak perlu ikut deploy:
-
-```txt
-dataset/
-model/*.npz
-static/uploads/
-__pycache__/
-```
-
-Untuk Hugging Face Spaces, project ini menggunakan SDK Docker dengan port `7860`.
-
-## Docker
-
-Build image:
-
-```bash
-docker build -t trash-classification .
-```
-
-Run container:
-
-```bash
-docker run -p 7860:7860 trash-classification
-```
-
-Buka browser:
-
-```txt
-http://localhost:7860
-```
-
-## Model
-
-Model web adalah MobileNetV3 Small dengan enam kelas. Detail evaluasi dan perbandingan terhadap baseline XGBoost tersedia di `reports/stage-4-benchmark.md`. Skor model tidak terkalibrasi dan bukan jaminan jenis sampah atau panduan pembuangan.
-
-## Catatan
-
-- Pastikan file `stage4_results/mobilenet_v3_small.pt` tersedia sebelum menjalankan aplikasi.
-- Folder `dataset/` tidak perlu dideploy karena hanya digunakan saat training.
-- Gambar upload diproses dalam memori; ukuran request maksimal 4 MB.
-- Pengujian pada gambar lapangan independen dan validasi deployment Vercel masih diperlukan.
+Dependensi web pada `requirements.txt` juga diperlukan untuk test Flask. Dockerfile menggunakan `gunicorn app:app`; build Docker belum diverifikasi. Hasil pengujian preview Vercel dan batasannya dicatat di `reports/stage-6-verification.md`.

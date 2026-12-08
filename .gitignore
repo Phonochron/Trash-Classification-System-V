@@ -5,3 +5,6 @@ dataset/
 static/uploads/
 
 model/*.npz
+
+.local_archive/
+app/static/uploads/

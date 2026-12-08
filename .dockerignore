@@ -12,3 +12,6 @@ model/*.npz
 
 .DS_Store
 Thumbs.db
+
+.local_archive/
+app/static/uploads/
